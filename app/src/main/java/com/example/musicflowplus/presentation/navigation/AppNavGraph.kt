@@ -11,7 +11,7 @@ import com.example.musicflowplus.presentation.screens.favorites.PremiumFavorites
 import com.example.musicflowplus.presentation.screens.history.PremiumHistoryScreen
 import com.example.musicflowplus.presentation.screens.home.PremiumHomeScreen
 import com.example.musicflowplus.presentation.screens.online.PremiumOnlineScreen
-import com.example.musicflowplus.presentation.screens.player.PremiumPlayerScreen
+import com.example.musicflowplus.presentation.screens.player.CyberpunkPlayerScreen
 
 @Composable
 fun AppNavGraph(
@@ -46,7 +46,7 @@ fun AppNavGraph(
         // Музыкальный плеер
         composable(Screen.Player.route) {
 
-            PremiumPlayerScreen(
+            CyberpunkPlayerScreen(
                 onBackClick = {
                     navController.popBackStack()
                 }

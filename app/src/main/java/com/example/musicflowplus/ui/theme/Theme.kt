@@ -6,11 +6,12 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
 
 private val MidnightColorScheme = darkColorScheme(
-    primary = MidnightBlue,
+    primary = NeonPink,
     onPrimary = MidnightText,
     primaryContainer = MidnightElevated,
     onPrimaryContainer = MidnightText,
-    secondary = MidnightBlueGlow,
+    secondary = NeonPurple,
+    tertiary = NeonBlue,
     background = MidnightBackground,
     onBackground = MidnightText,
     surface = MidnightSecondary,

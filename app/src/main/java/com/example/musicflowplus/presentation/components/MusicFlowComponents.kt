@@ -37,6 +37,10 @@ import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -52,6 +56,9 @@ import com.example.musicflowplus.ui.theme.MidnightBlueGlow
 import com.example.musicflowplus.ui.theme.MidnightCard
 import com.example.musicflowplus.ui.theme.MidnightElevated
 import com.example.musicflowplus.ui.theme.MidnightMuted
+import com.example.musicflowplus.ui.theme.NeonPink
+import com.example.musicflowplus.ui.theme.NeonPurple
+import com.example.musicflowplus.ui.theme.NeonRed
 
 @Composable
 fun MusicFlowCard(content: @Composable RowScope.() -> Unit) {
@@ -103,7 +110,7 @@ fun MusicFlowSearchField(value: String, onValueChange: (String) -> Unit, placeho
 
 @Composable
 fun MusicArtwork(imageUrl: String, modifier: Modifier = Modifier, size: androidx.compose.ui.unit.Dp = 56.dp, contentDescription: String = "Обложка") {
-    Box(modifier = modifier.size(size).clip(RoundedCornerShape(14.dp)).background(Brush.linearGradient(listOf(MidnightBlue, MidnightElevated))), contentAlignment = Alignment.Center) {
+    Box(modifier = modifier.size(size).clip(RoundedCornerShape(14.dp)).background(Brush.linearGradient(listOf(NeonPurple, MidnightElevated, MidnightCard))), contentAlignment = Alignment.Center) {
         if (imageUrl.isNotBlank()) {
             AsyncImage(model = imageUrl, contentDescription = contentDescription, modifier = Modifier.matchParentSize(), contentScale = ContentScale.Crop)
         } else {
@@ -125,6 +132,7 @@ fun MusicFlowSectionHeader(title: String, subtitle: String? = null, action: (() 
 
 @Composable
 fun MusicFlowTrackRow(track: Track, modifier: Modifier = Modifier, isPlaying: Boolean = false, onClick: () -> Unit, onFavorite: (() -> Unit)? = null, onDelete: (() -> Unit)? = null, onPlay: (() -> Unit)? = null) {
+    var favoriteState by remember(track.id, track.isFavorite) { mutableStateOf(track.isFavorite) }
     Card(
         modifier = modifier.fillMaxWidth().clickable(onClick = onClick),
         shape = RoundedCornerShape(18.dp),
@@ -138,8 +146,8 @@ fun MusicFlowTrackRow(track: Track, modifier: Modifier = Modifier, isPlaying: Bo
                 Text(track.title, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Text(track.artist, style = MaterialTheme.typography.bodyMedium, color = MidnightMuted, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
-            onFavorite?.let { favorite ->
-                IconButton(onClick = favorite) { Icon(if (track.isFavorite) Icons.Default.Favorite else Icons.Default.FavoriteBorder, contentDescription = if (track.isFavorite) "Убрать из избранного" else "Добавить в избранное", tint = if (track.isFavorite) MidnightBlueGlow else MidnightMuted) }
+            onFavorite?.let { onFavoriteClick ->
+                IconButton(onClick = { favoriteState = !favoriteState; onFavoriteClick() }) { Icon(if (favoriteState) Icons.Default.Favorite else Icons.Default.FavoriteBorder, contentDescription = if (favoriteState) "Убрать из избранного" else "Добавить в избранное", tint = if (favoriteState) NeonRed else MidnightMuted) }
             }
             onDelete?.let { delete -> IconButton(onClick = delete) { Icon(Icons.Default.DeleteOutline, contentDescription = "Удалить", tint = MidnightMuted) } }
             IconButton(onClick = onPlay ?: onClick, modifier = Modifier.size(42.dp).clip(CircleShape).background(MidnightBlue)) {
@@ -160,7 +168,7 @@ fun MusicFlowEmptyState(title: String, message: String, icon: @Composable () -> 
 
 @Composable
 fun MusicFlowGradientButton(text: String, icon: @Composable () -> Unit, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    Row(modifier = modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(Brush.horizontalGradient(listOf(MidnightBlue, MidnightBlueGlow))).clickable(onClick = onClick).padding(horizontal = 18.dp, vertical = 15.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center) {
+    Row(modifier = modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(Brush.horizontalGradient(listOf(NeonPink, NeonPurple, MidnightBlue))).clickable(onClick = onClick).padding(horizontal = 18.dp, vertical = 15.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center) {
         icon()
         Spacer(Modifier.width(8.dp))
         Text(text, style = MaterialTheme.typography.labelLarge, color = Color.White)

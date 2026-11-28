@@ -13,6 +13,7 @@
 | Единая тёмная тема | Централизованная Material 3 dark color scheme Midnight Blue: `#0B0D12`, `#131722`, `#1B2130`, `#477BFF` | `ui/theme/Color.kt`, `Theme.kt`, `Type.kt` | `compileDebugKotlin`, debug build | Выполнено |
 | Premium UI и общие компоненты | Добавлены переиспользуемые карточки, строки треков, поиск, пустые состояния, градиентные действия, обновлены drawer и мини-плеер | `presentation/components/MusicFlowComponents.kt`, `AppDrawer.kt`, `BottomPlayer.kt` | `compileDebugKotlin` | Выполнено |
 | Обновлённые экраны | Подключены новые Home, Player, Online, Favorites, History и Settings без изменения domain/data-логики | `presentation/screens/**/Premium*.kt`, `AppNavGraph.kt` | `compileDebugKotlin` | Выполнено |
+| Neon Cyberpunk Music | Обновлена палитра на тёмно-фиолетовую с неоновыми pink/purple/blue акцентами; добавлены glow-кнопки, красное активное избранное, стилизованный Slider, Stop/Previous/Next и адаптивный плеер | `ui/theme/Color.kt`, `Theme.kt`, `MusicFlowComponents.kt`, `BottomPlayer.kt`, `CyberpunkPlayerScreen.kt` | `compileDebugKotlin`, `testDebugUnitTest`, `assembleDebug` | Выполнено |
 | Адаптивность и ориентация | Полноэкранный плеер переключается между портретной колонкой и landscape-компоновкой «обложка слева / управление справа» | `PremiumPlayerScreen.kt` | `compileDebugKotlin` | Выполнено; ручной device pass недоступен |
 | Строковые ресурсы | Основные старые экраны всё ещё содержат hardcoded строки | `res/values/strings.xml`, экранные файлы | Поиск исходников | Не выполнено полностью |
 

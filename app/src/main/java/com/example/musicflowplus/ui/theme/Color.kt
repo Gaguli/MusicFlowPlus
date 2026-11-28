@@ -2,13 +2,17 @@ package com.example.musicflowplus.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-val MidnightBackground = Color(0xFF0B0D12)
-val MidnightSecondary = Color(0xFF131722)
-val MidnightCard = Color(0xFF1B2130)
-val MidnightElevated = Color(0xFF252D3D)
-val MidnightBlue = Color(0xFF477BFF)
-val MidnightBlueGlow = Color(0xFF729BFF)
-val MidnightText = Color(0xFFF5F7FF)
-val MidnightMuted = Color(0xFF9AA5BA)
-val MidnightDivider = Color(0xFF303748)
-val MidnightError = Color(0xFFFF8D9D)
+val MidnightBackground = Color(0xFF090710)
+val MidnightSecondary = Color(0xFF130D20)
+val MidnightCard = Color(0xFF1B122A)
+val MidnightElevated = Color(0xFF29183D)
+val NeonPink = Color(0xFFFF2DA6)
+val NeonPurple = Color(0xFF9B5CFF)
+val NeonBlue = Color(0xFF32D7FF)
+val NeonRed = Color(0xFFFF3B6B)
+val MidnightBlue = NeonBlue
+val MidnightBlueGlow = NeonPurple
+val MidnightText = Color(0xFFFFF5FD)
+val MidnightMuted = Color(0xFFB8A9C7)
+val MidnightDivider = Color(0xFF4A285F)
+val MidnightError = Color(0xFFFF6B8A)
