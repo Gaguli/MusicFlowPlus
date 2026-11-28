@@ -4,21 +4,22 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.musicflowplus.di.ServiceLocator
 import com.example.musicflowplus.domain.model.HistoryEntry
+import com.example.musicflowplus.domain.usecase.ClearHistoryUseCase
+import com.example.musicflowplus.domain.usecase.DeleteHistoryEntryUseCase
+import com.example.musicflowplus.domain.usecase.GetHistoryEntriesUseCase
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 
-class HistoryViewModel : ViewModel() {
-
-    private val getHistoryEntriesUseCase =
-        ServiceLocator.getHistoryEntriesUseCase
-
-    private val deleteHistoryEntryUseCase =
-        ServiceLocator.deleteHistoryEntryUseCase
-
-    private val clearHistoryUseCase =
+class HistoryViewModel(
+    private val getHistoryEntriesUseCase: GetHistoryEntriesUseCase =
+        ServiceLocator.getHistoryEntriesUseCase,
+    private val deleteHistoryEntryUseCase: DeleteHistoryEntryUseCase =
+        ServiceLocator.deleteHistoryEntryUseCase,
+    private val clearHistoryUseCase: ClearHistoryUseCase =
         ServiceLocator.clearHistoryUseCase
+) : ViewModel() {
 
     // Список прослушанных композиций
     private val _history = MutableStateFlow<List<HistoryEntry>>(
