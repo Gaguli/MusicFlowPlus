@@ -13,6 +13,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.compose.currentBackStackEntryAsState
 import com.example.musicflowplus.presentation.components.AppDrawer
 import com.example.musicflowplus.presentation.components.BottomPlayer
 import com.example.musicflowplus.presentation.navigation.AppNavGraph
@@ -24,11 +25,13 @@ import kotlinx.coroutines.launch
 fun MusicFlowApp() {
     val context = LocalContext.current
     val navController = rememberNavController()
+    val currentRoute = navController.currentBackStackEntryAsState().value?.destination?.route
     val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
     val scope = rememberCoroutineScope()
 
     val currentTrack by PlayerManager.currentTrack.collectAsState()
     val isPlaying by PlayerManager.isPlaying.collectAsState()
+    val progress by PlayerManager.progress.collectAsState()
 
     LaunchedEffect(Unit) {
         PlayerManager.initialize(context)
@@ -38,6 +41,7 @@ fun MusicFlowApp() {
         drawerState = drawerState,
         drawerContent = {
             AppDrawer(
+                currentRoute = currentRoute,
                 onNavigate = { screen ->
                     scope.launch {
                         drawerState.close()
@@ -56,6 +60,8 @@ fun MusicFlowApp() {
                     title = currentTrack!!.title,
                     artist = currentTrack!!.artist,
                     isPlaying = isPlaying,
+                    progress = progress,
+                    imageUrl = currentTrack!!.imageUrl,
                     onClick = { navController.navigate(Screen.Player.route) { launchSingleTop = true } },
                     onToggle = PlayerManager::togglePlayPause
                 )

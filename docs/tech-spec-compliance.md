@@ -10,12 +10,15 @@
 | MediaSessionService и foreground playback | Добавлен `MusicPlaybackService`, `MediaSession`, foreground media-playback manifest permissions; ExoPlayer вынесен в общий `PlaybackEngine` | `playback/*`, `PlayerManager.kt`, `AndroidManifest.xml` | Компиляция Media3-интеграции | Частично: требуется connected-device проверка уведомления и lock screen |
 | Мини-плеер | Отображается только при активном треке, кнопка управляет play/pause, карточка открывает полный плеер | `MusicFlowApp.kt`, `BottomPlayer.kt` | Debug build | Выполнено |
 | Демо-заглушки избранного | Удалена кнопка добавления Demo Track; добавление выполняется для реального трека | `FavoritesScreen.kt` | Debug build | Выполнено |
-| Единая тёмная тема | Централизованная Material 3 dark color scheme: `#101114`, графитовые поверхности, синий акцент | `ui/theme/Color.kt`, `Theme.kt` | Debug build | Выполнено |
-| Адаптивность и ориентация | Compose-раскладки используют доступную ширину; текущий проект не содержит отдельного landscape layout | Экранные Compose-файлы | Сборка | Частично: нужен ручной emulator UI pass |
+| Единая тёмная тема | Централизованная Material 3 dark color scheme Midnight Blue: `#0B0D12`, `#131722`, `#1B2130`, `#477BFF` | `ui/theme/Color.kt`, `Theme.kt`, `Type.kt` | `compileDebugKotlin`, debug build | Выполнено |
+| Premium UI и общие компоненты | Добавлены переиспользуемые карточки, строки треков, поиск, пустые состояния, градиентные действия, обновлены drawer и мини-плеер | `presentation/components/MusicFlowComponents.kt`, `AppDrawer.kt`, `BottomPlayer.kt` | `compileDebugKotlin` | Выполнено |
+| Обновлённые экраны | Подключены новые Home, Player, Online, Favorites, History и Settings без изменения domain/data-логики | `presentation/screens/**/Premium*.kt`, `AppNavGraph.kt` | `compileDebugKotlin` | Выполнено |
+| Адаптивность и ориентация | Полноэкранный плеер переключается между портретной колонкой и landscape-компоновкой «обложка слева / управление справа» | `PremiumPlayerScreen.kt` | `compileDebugKotlin` | Выполнено; ручной device pass недоступен |
 | Строковые ресурсы | Основные старые экраны всё ещё содержат hardcoded строки | `res/values/strings.xml`, экранные файлы | Поиск исходников | Не выполнено полностью |
 
 ## Ограничения
 
 - Онлайн-поиск работает через iTunes Search API без API-ключа. Это отклонение от требования ТЗ использовать Jamendo, сделанное для рабочего запуска без регистрации и ключей.
 - Для полного подтверждения фонового режима нужен подключённый эмулятор/устройство: запуск, сворачивание приложения, системное уведомление и lock-screen controls.
-- Полный визуальный ручной прогон макетов и вынос всех пользовательских строк в `strings.xml` требуют отдельного UI-прохода.
+- Новые premium-экраны содержат часть UI-строк напрямую в Kotlin; полный вынос всех строк в `strings.xml` остаётся отдельной задачей.
+- Подключённого Android-устройства или эмулятора нет, поэтому визуальный ручной прогон и проверка lock-screen управления не выполнены.

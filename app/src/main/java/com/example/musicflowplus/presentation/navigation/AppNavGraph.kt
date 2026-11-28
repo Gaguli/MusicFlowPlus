@@ -6,12 +6,12 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import com.example.musicflowplus.presentation.player.PlayerManager
-import com.example.musicflowplus.presentation.screens.SettingsScreen
-import com.example.musicflowplus.presentation.screens.favorites.FavoritesScreen
-import com.example.musicflowplus.presentation.screens.history.HistoryScreen
-import com.example.musicflowplus.presentation.screens.home.HomeScreen
-import com.example.musicflowplus.presentation.screens.online.OnlineScreen
-import com.example.musicflowplus.presentation.screens.player.PlayerScreen
+import com.example.musicflowplus.presentation.screens.PremiumSettingsScreen
+import com.example.musicflowplus.presentation.screens.favorites.PremiumFavoritesScreen
+import com.example.musicflowplus.presentation.screens.history.PremiumHistoryScreen
+import com.example.musicflowplus.presentation.screens.home.PremiumHomeScreen
+import com.example.musicflowplus.presentation.screens.online.PremiumOnlineScreen
+import com.example.musicflowplus.presentation.screens.player.PremiumPlayerScreen
 
 @Composable
 fun AppNavGraph(
@@ -29,8 +29,9 @@ fun AppNavGraph(
         // Главный экран
         composable(Screen.Home.route) {
 
-            HomeScreen(
+            PremiumHomeScreen(
                 onOpenDrawer = onOpenDrawer,
+                onOnlineClick = { navController.navigate(Screen.Online.route) },
                 onTrackClick = { track ->
 
                     PlayerManager.play(track)
@@ -45,7 +46,7 @@ fun AppNavGraph(
         // Музыкальный плеер
         composable(Screen.Player.route) {
 
-            PlayerScreen(
+            PremiumPlayerScreen(
                 onBackClick = {
                     navController.popBackStack()
                 }
@@ -55,39 +56,34 @@ fun AppNavGraph(
         // Избранное
         composable(Screen.Favorites.route) {
 
-            FavoritesScreen(
-                onOpenDrawer = onOpenDrawer
+            PremiumFavoritesScreen(
+                onOpenDrawer = onOpenDrawer,
+                onTrackClick = { navController.navigate(Screen.Player.route) }
             )
         }
 
         // Онлайн-музыка
         composable(Screen.Online.route) {
 
-            OnlineScreen(
-                onOpenDrawer = onOpenDrawer
+            PremiumOnlineScreen(
+                onOpenDrawer = onOpenDrawer,
+                onTrackClick = { navController.navigate(Screen.Player.route) }
             )
         }
 
         // История прослушиваний
         composable(Screen.History.route) {
 
-            HistoryScreen(
+            PremiumHistoryScreen(
                 onOpenDrawer = onOpenDrawer,
-                onTrackClick = { track ->
-
-                    PlayerManager.play(track)
-
-                    navController.navigate(
-                        Screen.Player.route
-                    )
-                }
+                onTrackClick = { navController.navigate(Screen.Player.route) }
             )
         }
 
         // Настройки
         composable(Screen.Settings.route) {
 
-            SettingsScreen(
+            PremiumSettingsScreen(
                 onOpenDrawer = onOpenDrawer
             )
         }

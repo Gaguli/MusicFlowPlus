@@ -5,18 +5,28 @@ import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
 
-private val MusicFlowColorScheme = darkColorScheme(
-    primary = MusicFlowBlue,
-    onPrimary = MusicFlowOnBackground,
-    background = MusicFlowBackground,
-    onBackground = MusicFlowOnBackground,
-    surface = MusicFlowSurface,
-    onSurface = MusicFlowOnBackground,
-    surfaceVariant = MusicFlowSurfaceVariant,
-    onSurfaceVariant = MusicFlowMuted
+private val MidnightColorScheme = darkColorScheme(
+    primary = MidnightBlue,
+    onPrimary = MidnightText,
+    primaryContainer = MidnightElevated,
+    onPrimaryContainer = MidnightText,
+    secondary = MidnightBlueGlow,
+    background = MidnightBackground,
+    onBackground = MidnightText,
+    surface = MidnightSecondary,
+    onSurface = MidnightText,
+    surfaceVariant = MidnightCard,
+    onSurfaceVariant = MidnightMuted,
+    outline = MidnightDivider,
+    error = MidnightError,
+    onError = MidnightBackground
 )
 
 @Composable
 fun MusicFlowPlusTheme(content: @Composable () -> Unit) {
-    MaterialTheme(colorScheme = MusicFlowColorScheme, typography = Typography(), content = content)
+    MaterialTheme(
+        colorScheme = MidnightColorScheme,
+        typography = MusicFlowTypography,
+        content = content
+    )
 }
