@@ -21,7 +21,8 @@ fun BottomPlayer(
     title: String,
     artist: String,
     isPlaying: Boolean,
-    onClick: () -> Unit
+    onClick: () -> Unit,
+    onToggle: () -> Unit
 ) {
     Card(
         modifier = Modifier
@@ -49,9 +50,9 @@ fun BottomPlayer(
 
             Spacer(modifier = Modifier.width(8.dp))
 
-            Button(onClick = onClick) {
+            Button(onClick = onToggle) {
                 Text(
-                    text = if (isPlaying) "Пауза" else "Открыть"
+                    text = if (isPlaying) "Пауза" else "▶"
                 )
             }
         }

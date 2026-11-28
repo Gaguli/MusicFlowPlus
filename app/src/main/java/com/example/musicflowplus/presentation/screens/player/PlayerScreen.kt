@@ -35,7 +35,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
-import com.example.musicflowplus.di.ServiceLocator
+import androidx.hilt.navigation.compose.hiltViewModel
+import com.example.musicflowplus.presentation.screens.favorites.FavoritesViewModel
 import com.example.musicflowplus.presentation.player.PlayerManager
 import kotlinx.coroutines.launch
 
@@ -49,6 +50,7 @@ fun PlayerScreen(
     val progress by PlayerManager.progress.collectAsState()
     val positionText by PlayerManager.positionText.collectAsState()
     val durationText by PlayerManager.durationText.collectAsState()
+    val favoritesViewModel: FavoritesViewModel = hiltViewModel()
 
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
@@ -78,7 +80,7 @@ fun PlayerScreen(
                             val track = currentTrack
                             if (track != null) {
                                 scope.launch {
-                                    ServiceLocator.addFavoriteTrackUseCase(track)
+                                    favoritesViewModel.addTrack(track)
                                     snackbarHostState.showSnackbar("Трек добавлен в избранное")
                                 }
                             } else {

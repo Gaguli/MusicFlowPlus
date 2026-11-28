@@ -52,15 +52,12 @@ fun MusicFlowApp() {
     ) {
         Scaffold(
             bottomBar = {
-                BottomPlayer(
-                    title = currentTrack?.title ?: "Трек не выбран",
-                    artist = currentTrack?.artist ?: "MusicFlow+",
+                if (currentTrack != null) BottomPlayer(
+                    title = currentTrack!!.title,
+                    artist = currentTrack!!.artist,
                     isPlaying = isPlaying,
-                    onClick = {
-                        navController.navigate(Screen.Player.route) {
-                            launchSingleTop = true
-                        }
-                    }
+                    onClick = { navController.navigate(Screen.Player.route) { launchSingleTop = true } },
+                    onToggle = PlayerManager::togglePlayPause
                 )
             }
         ) { paddingValues ->

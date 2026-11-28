@@ -7,6 +7,7 @@ import androidx.media3.common.Player
 import androidx.media3.exoplayer.ExoPlayer
 import com.example.musicflowplus.di.ServiceLocator
 import com.example.musicflowplus.domain.model.Track
+import com.example.musicflowplus.playback.PlaybackEngine
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -74,9 +75,7 @@ object PlayerManager {
 
         if (exoPlayer != null) return
 
-        exoPlayer = ExoPlayer.Builder(
-            context.applicationContext
-        ).build()
+        exoPlayer = PlaybackEngine.getPlayer(context)
 
         exoPlayer?.addListener(
             object : Player.Listener {

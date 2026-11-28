@@ -25,13 +25,14 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.hilt.navigation.compose.hiltViewModel
+import com.example.musicflowplus.presentation.player.PlayerManager
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun FavoritesScreen(
     onOpenDrawer: () -> Unit,
-    viewModel: FavoritesViewModel = viewModel()
+    viewModel: FavoritesViewModel = hiltViewModel()
 ) {
     val favoriteTracks by viewModel.favoriteTracks.collectAsState()
 
@@ -61,14 +62,6 @@ fun FavoritesScreen(
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
 
-            Button(
-                onClick = {
-                    viewModel.addDemoTrack()
-                },
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Text("Добавить демо-трек в избранное")
-            }
 
             if (favoriteTracks.isEmpty()) {
                 Text(
@@ -82,9 +75,7 @@ fun FavoritesScreen(
                 ) {
                     items(favoriteTracks) { track ->
 
-                        Card(
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
+                        Card(modifier = Modifier.fillMaxWidth(), onClick = { PlayerManager.play(track) }) {
                             Row(
                                 modifier = Modifier
                                     .fillMaxWidth()
@@ -103,12 +94,9 @@ fun FavoritesScreen(
                                     )
                                 }
 
-                                Button(
-                                    onClick = {
-                                        viewModel.deleteTrack(track)
-                                    }
-                                ) {
-                                    Text("Удалить")
+                                Row {
+                                    Button(onClick = { PlayerManager.play(track) }) { Text("▶") }
+                                    Button(onClick = { viewModel.deleteTrack(track) }) { Text("Удалить") }
                                 }
                             }
                         }

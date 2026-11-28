@@ -42,7 +42,8 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.musicflowplus.di.ServiceLocator
+import androidx.hilt.navigation.compose.hiltViewModel
+
 import com.example.musicflowplus.presentation.player.PlayerManager
 import kotlinx.coroutines.launch
 
@@ -50,7 +51,7 @@ import kotlinx.coroutines.launch
 @Composable
 fun OnlineScreen(
     onOpenDrawer: () -> Unit,
-    viewModel: OnlineViewModel = viewModel()
+    viewModel: OnlineViewModel = hiltViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsState()
 
@@ -211,7 +212,7 @@ fun OnlineScreen(
                                     onClick = {
                                         hideKeyboard()
                                         scope.launch {
-                                            ServiceLocator.addFavoriteTrackUseCase(track)
+                                            viewModel.addFavorite(track)
                                             snackbarHostState.showSnackbar("Трек добавлен в избранное")
                                         }
                                     }

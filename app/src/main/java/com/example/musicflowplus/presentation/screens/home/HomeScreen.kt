@@ -51,7 +51,8 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.musicflowplus.di.ServiceLocator
+import androidx.hilt.navigation.compose.hiltViewModel
+
 import com.example.musicflowplus.domain.model.Track
 import com.example.musicflowplus.presentation.player.PlayerManager
 import kotlinx.coroutines.launch
@@ -61,7 +62,7 @@ import kotlinx.coroutines.launch
 fun HomeScreen(
     onOpenDrawer: () -> Unit,
     onTrackClick: (Track) -> Unit,
-    viewModel: HomeViewModel = viewModel()
+    viewModel: HomeViewModel = hiltViewModel()
 ) {
     val context = LocalContext.current
     val view = LocalView.current
@@ -281,7 +282,7 @@ fun HomeScreen(
                                     onClick = {
                                         hideKeyboard()
                                         scope.launch {
-                                            ServiceLocator.addFavoriteTrackUseCase(track)
+                                            viewModel.addFavorite(track)
                                             snackbarHostState.showSnackbar("Трек добавлен в избранное")
                                         }
                                     }
