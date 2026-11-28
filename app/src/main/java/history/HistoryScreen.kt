@@ -27,6 +27,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -56,6 +57,10 @@ fun HistoryScreen(
 ) {
 
     val history by viewModel.history.collectAsState()
+
+    val searchQuery by viewModel.searchQuery.collectAsState()
+
+    val hasHistory by viewModel.hasHistory.collectAsState()
 
     val isLoading by viewModel.isLoading.collectAsState()
 
@@ -135,8 +140,20 @@ fun HistoryScreen(
                 .padding(horizontal = 16.dp)
         ) {
 
+            OutlinedTextField(
+                value = searchQuery,
+                onValueChange = viewModel::updateSearchQuery,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 8.dp),
+                label = {
+                    Text("Поиск по истории")
+                },
+                singleLine = true
+            )
+
             // Кнопка очистки всей истории
-            if (history.isNotEmpty()) {
+            if (hasHistory) {
 
                 Row(
                     modifier = Modifier
@@ -198,6 +215,10 @@ fun HistoryScreen(
                         Text("Закрыть")
                     }
                 }
+
+            } else if (history.isEmpty() && searchQuery.isNotBlank()) {
+
+                EmptySearchContent()
 
             } else if (history.isEmpty()) {
 
@@ -387,6 +408,19 @@ private fun EmptyHistoryContent() {
                     "и она появится здесь.",
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+    }
+}
+
+@Composable
+private fun EmptySearchContent() {
+    Box(
+        modifier = Modifier.fillMaxSize(),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            text = "Ничего не найдено",
+            style = MaterialTheme.typography.titleMedium
         )
     }
 }

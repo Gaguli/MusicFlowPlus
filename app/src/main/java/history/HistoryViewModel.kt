@@ -7,6 +7,7 @@ import com.example.musicflowplus.domain.model.HistoryEntry
 import com.example.musicflowplus.domain.usecase.ClearHistoryUseCase
 import com.example.musicflowplus.domain.usecase.DeleteHistoryEntryUseCase
 import com.example.musicflowplus.domain.usecase.GetHistoryEntriesUseCase
+import com.example.musicflowplus.domain.usecase.SearchHistoryUseCase
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -18,15 +19,27 @@ class HistoryViewModel(
     private val deleteHistoryEntryUseCase: DeleteHistoryEntryUseCase =
         ServiceLocator.deleteHistoryEntryUseCase,
     private val clearHistoryUseCase: ClearHistoryUseCase =
-        ServiceLocator.clearHistoryUseCase
+        ServiceLocator.clearHistoryUseCase,
+    private val searchHistoryUseCase: SearchHistoryUseCase =
+        SearchHistoryUseCase()
 ) : ViewModel() {
 
     // Список прослушанных композиций
-    private val _history = MutableStateFlow<List<HistoryEntry>>(
+    private val _allHistory = MutableStateFlow<List<HistoryEntry>>(
         emptyList()
     )
 
+    private val _history = MutableStateFlow<List<HistoryEntry>>(emptyList())
+
     val history: StateFlow<List<HistoryEntry>> = _history
+
+    private val _searchQuery = MutableStateFlow("")
+
+    val searchQuery: StateFlow<String> = _searchQuery
+
+    private val _hasHistory = MutableStateFlow(false)
+
+    val hasHistory: StateFlow<Boolean> = _hasHistory
 
     // Индикатор загрузки
     private val _isLoading = MutableStateFlow(true)
@@ -54,8 +67,12 @@ class HistoryViewModel(
 
                 getHistoryEntriesUseCase().collect { entries ->
 
-                    _history.value = entries
-
+                    _allHistory.value = entries
+                    _hasHistory.value = entries.isNotEmpty()
+                    _history.value = searchHistoryUseCase(
+                        entries,
+                        _searchQuery.value
+                    )
                     _isLoading.value = false
                 }
 
@@ -71,6 +88,14 @@ class HistoryViewModel(
                     "Не удалось загрузить историю прослушиваний"
             }
         }
+    }
+
+    fun updateSearchQuery(query: String) {
+        _searchQuery.value = query
+        _history.value = searchHistoryUseCase(
+            _allHistory.value,
+            query
+        )
     }
 
     // Удаление отдельной записи
