@@ -41,7 +41,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.hilt.navigation.compose.hiltViewModel
 import com.example.musicflowplus.domain.model.HistoryEntry
 import com.example.musicflowplus.domain.model.Track
 import java.text.SimpleDateFormat
@@ -53,7 +53,7 @@ import java.util.Locale
 fun HistoryScreen(
     onOpenDrawer: () -> Unit,
     onTrackClick: (Track) -> Unit,
-    viewModel: HistoryViewModel = viewModel()
+    viewModel: HistoryViewModel = hiltViewModel()
 ) {
 
     val history by viewModel.history.collectAsState()

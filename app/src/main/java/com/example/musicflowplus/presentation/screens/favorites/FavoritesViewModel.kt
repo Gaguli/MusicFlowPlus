@@ -2,52 +2,29 @@ package com.example.musicflowplus.presentation.screens.favorites
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.musicflowplus.di.ServiceLocator
 import com.example.musicflowplus.domain.model.Track
+import com.example.musicflowplus.domain.usecase.AddFavoriteTrackUseCase
+import com.example.musicflowplus.domain.usecase.DeleteFavoriteTrackUseCase
+import com.example.musicflowplus.domain.usecase.GetFavoriteTracksUseCase
+import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 
-class FavoritesViewModel : ViewModel() {
-
-    private val getFavoriteTracksUseCase = ServiceLocator.getFavoriteTracksUseCase
-    private val addFavoriteTrackUseCase = ServiceLocator.addFavoriteTrackUseCase
-    private val deleteFavoriteTrackUseCase = ServiceLocator.deleteFavoriteTrackUseCase
-
+@HiltViewModel
+class FavoritesViewModel @Inject constructor(
+    private val getFavoriteTracksUseCase: GetFavoriteTracksUseCase,
+    private val addFavoriteTrackUseCase: AddFavoriteTrackUseCase,
+    private val deleteFavoriteTrackUseCase: DeleteFavoriteTrackUseCase
+) : ViewModel() {
     private val _favoriteTracks = MutableStateFlow<List<Track>>(emptyList())
     val favoriteTracks: StateFlow<List<Track>> = _favoriteTracks
 
     init {
-        observeFavoriteTracks()
+        viewModelScope.launch { getFavoriteTracksUseCase().collect { _favoriteTracks.value = it } }
     }
 
-    private fun observeFavoriteTracks() {
-        viewModelScope.launch {
-            getFavoriteTracksUseCase().collect { tracks ->
-                _favoriteTracks.value = tracks
-            }
-        }
-    }
-
-    fun addDemoTrack() {
-        viewModelScope.launch {
-            val demoTrack = Track(
-                id = System.currentTimeMillis().toString(),
-                title = "Demo Track",
-                artist = "MusicFlow+",
-                duration = 180000,
-                audioUrl = "",
-                imageUrl = "",
-                isFavorite = true
-            )
-
-            addFavoriteTrackUseCase(demoTrack)
-        }
-    }
-
-    fun deleteTrack(track: Track) {
-        viewModelScope.launch {
-            deleteFavoriteTrackUseCase(track)
-        }
-    }
+    fun addTrack(track: Track) = viewModelScope.launch { addFavoriteTrackUseCase(track) }
+    fun deleteTrack(track: Track) = viewModelScope.launch { deleteFavoriteTrackUseCase(track) }
 }

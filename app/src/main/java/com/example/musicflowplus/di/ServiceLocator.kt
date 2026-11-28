@@ -24,17 +24,13 @@ object ServiceLocator {
     // ИЗБРАННОЕ
     // ==============================
 
-    private val trackRepository: TrackRepository =
-        TrackRepositoryImpl()
-
-    val getFavoriteTracksUseCase =
-        GetFavoriteTracksUseCase(trackRepository)
-
-    val addFavoriteTrackUseCase =
-        AddFavoriteTrackUseCase(trackRepository)
-
-    val deleteFavoriteTrackUseCase =
-        DeleteFavoriteTrackUseCase(trackRepository)
+    private lateinit var trackRepository: TrackRepository
+    lateinit var getFavoriteTracksUseCase: GetFavoriteTracksUseCase
+        private set
+    lateinit var addFavoriteTrackUseCase: AddFavoriteTrackUseCase
+        private set
+    lateinit var deleteFavoriteTrackUseCase: DeleteFavoriteTrackUseCase
+        private set
 
 
     // ==============================
@@ -72,6 +68,11 @@ object ServiceLocator {
         )
 
         val trackDao = database.trackDao()
+
+        trackRepository = TrackRepositoryImpl(trackDao)
+        getFavoriteTracksUseCase = GetFavoriteTracksUseCase(trackRepository)
+        addFavoriteTrackUseCase = AddFavoriteTrackUseCase(trackRepository)
+        deleteFavoriteTrackUseCase = DeleteFavoriteTrackUseCase(trackRepository)
 
         historyRepository = HistoryRepositoryImpl(trackDao)
 

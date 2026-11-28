@@ -1,41 +1,25 @@
 package com.example.musicflowplus.domain.usecase
 
+import com.example.musicflowplus.BuildConfig
 import com.example.musicflowplus.data.remote.JamendoApi
 import com.example.musicflowplus.domain.model.Track
-import retrofit2.Retrofit
-import retrofit2.converter.gson.GsonConverterFactory
+import javax.inject.Inject
 
-class SearchOnlineTracksUseCase {
-
-    private val api: JamendoApi = Retrofit.Builder()
-        .baseUrl("https://itunes.apple.com/")
-        .addConverterFactory(GsonConverterFactory.create())
-        .build()
-        .create(JamendoApi::class.java)
-
+class SearchOnlineTracksUseCase @Inject constructor(private val api: JamendoApi) {
     suspend operator fun invoke(query: String): List<Track> {
-        if (query.isBlank()) {
-            return emptyList()
-        }
-
-        val response = api.searchTracks(
-            term = query.trim()
-        )
-
-        return response.results.mapNotNull { dto ->
-            val id = dto.trackId?.toString() ?: return@mapNotNull null
-            val title = dto.trackName ?: "Без названия"
-            val artist = dto.artistName ?: "Неизвестный исполнитель"
-            val audioUrl = dto.previewUrl ?: return@mapNotNull null
-
+        val clientId = BuildConfig.JAMENDO_CLIENT_ID
+        require(clientId.isNotBlank()) { "Jamendo client_id не настроен. Добавьте JAMENDO_CLIENT_ID в gradle.properties." }
+        if (query.isBlank()) return emptyList()
+        return api.searchTracks(clientId = clientId, query = query.trim()).results.mapNotNull { dto ->
+            val id = dto.id ?: return@mapNotNull null
+            val audio = dto.audioUrl ?: return@mapNotNull null
             Track(
-                id = id,
-                title = title,
-                artist = artist,
-                duration = dto.trackTimeMillis ?: 0L,
-                audioUrl = audioUrl,
-                imageUrl = dto.artworkUrl100.orEmpty(),
-                isFavorite = false
+                id = "jamendo:$id",
+                title = dto.name.orEmpty().ifBlank { "Без названия" },
+                artist = dto.artistName.orEmpty().ifBlank { "Неизвестный исполнитель" },
+                duration = (dto.duration ?: 0L) * 1000L,
+                audioUrl = audio,
+                imageUrl = dto.imageUrl.orEmpty()
             )
         }
     }

@@ -4,13 +4,12 @@ import retrofit2.http.GET
 import retrofit2.http.Query
 
 interface JamendoApi {
-
-    @GET("search")
+    @GET("tracks/")
     suspend fun searchTracks(
-        @Query("term") term: String,
-        @Query("media") media: String = "music",
-        @Query("entity") entity: String = "song",
+        @Query("client_id") clientId: String,
+        @Query("format") format: String = "json",
+        @Query("namesearch") query: String,
         @Query("limit") limit: Int = 25,
-        @Query("country") country: String = "US"
+        @Query("audioformat") audioFormat: String = "mp32"
     ): JamendoTracksResponse
 }

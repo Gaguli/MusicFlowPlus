@@ -2,7 +2,7 @@ package com.example.musicflowplus.presentation.screens.history
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.musicflowplus.di.ServiceLocator
+
 import com.example.musicflowplus.domain.model.HistoryEntry
 import com.example.musicflowplus.domain.usecase.ClearHistoryUseCase
 import com.example.musicflowplus.domain.usecase.DeleteHistoryEntryUseCase
@@ -12,16 +12,15 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
+import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 
-class HistoryViewModel(
-    private val getHistoryEntriesUseCase: GetHistoryEntriesUseCase =
-        ServiceLocator.getHistoryEntriesUseCase,
-    private val deleteHistoryEntryUseCase: DeleteHistoryEntryUseCase =
-        ServiceLocator.deleteHistoryEntryUseCase,
-    private val clearHistoryUseCase: ClearHistoryUseCase =
-        ServiceLocator.clearHistoryUseCase,
-    private val searchHistoryUseCase: SearchHistoryUseCase =
-        SearchHistoryUseCase()
+@HiltViewModel
+class HistoryViewModel @Inject constructor(
+    private val getHistoryEntriesUseCase: GetHistoryEntriesUseCase,
+    private val deleteHistoryEntryUseCase: DeleteHistoryEntryUseCase,
+    private val clearHistoryUseCase: ClearHistoryUseCase,
+    private val searchHistoryUseCase: SearchHistoryUseCase
 ) : ViewModel() {
 
     // Список прослушанных композиций
