@@ -5,7 +5,7 @@ import androidx.room.Room
 import com.example.musicflowplus.data.local.MediaStoreTrackReader
 import com.example.musicflowplus.data.local.MusicFlowDatabase
 import com.example.musicflowplus.data.local.TrackDao
-import com.example.musicflowplus.data.remote.JamendoApi
+import com.example.musicflowplus.data.remote.MusicSearchApi
 import com.example.musicflowplus.data.repository.HistoryRepositoryImpl
 import com.example.musicflowplus.data.repository.TrackRepositoryImpl
 import com.example.musicflowplus.domain.repository.HistoryRepository
@@ -41,15 +41,15 @@ object AppModule {
     @Provides fun provideMediaStoreReader(): MediaStoreTrackReader = MediaStoreTrackReader()
 
     @Provides @Singleton
-    fun provideJamendoApi(): JamendoApi = Retrofit.Builder()
-        .baseUrl("https://api.jamendo.com/v3.0/")
+    fun provideMusicSearchApi(): MusicSearchApi = Retrofit.Builder()
+        .baseUrl("https://itunes.apple.com/")
         .addConverterFactory(GsonConverterFactory.create())
         .build()
-        .create(JamendoApi::class.java)
+        .create(MusicSearchApi::class.java)
 
     @Provides fun provideTrackRepository(dao: TrackDao): TrackRepository = TrackRepositoryImpl(dao)
     @Provides fun provideHistoryRepository(dao: TrackDao): HistoryRepository = HistoryRepositoryImpl(dao)
-    @Provides fun provideSearchOnlineTracksUseCase(api: JamendoApi) = SearchOnlineTracksUseCase(api)
+    @Provides    fun provideSearchOnlineTracksUseCase(api: MusicSearchApi) = SearchOnlineTracksUseCase(api)
     @Provides fun provideSearchHistoryUseCase() = SearchHistoryUseCase()
     @Provides fun provideGetFavorites(repo: TrackRepository) = GetFavoriteTracksUseCase(repo)
     @Provides fun provideAddFavorite(repo: TrackRepository) = AddFavoriteTrackUseCase(repo)

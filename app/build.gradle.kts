@@ -19,7 +19,7 @@ android {
         targetSdk = 36
         versionCode = 1
         versionName = "1.0"
-        buildConfigField("String", "JAMENDO_CLIENT_ID", "\"${project.findProperty("JAMENDO_CLIENT_ID") ?: ""}\"")
+
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -45,7 +45,7 @@ android {
 
     buildFeatures {
         compose = true
-        buildConfig = true
+
     }
 }
 

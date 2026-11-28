@@ -3,13 +3,13 @@ package com.example.musicflowplus.data.remote
 import retrofit2.http.GET
 import retrofit2.http.Query
 
-interface JamendoApi {
-    @GET("tracks/")
+interface MusicSearchApi {
+    @GET("search")
     suspend fun searchTracks(
-        @Query("client_id") clientId: String,
-        @Query("format") format: String = "json",
-        @Query("namesearch") query: String,
+        @Query("term") query: String,
+        @Query("media") media: String = "music",
+        @Query("entity") entity: String = "song",
         @Query("limit") limit: Int = 25,
-        @Query("audioformat") audioFormat: String = "mp32"
-    ): JamendoTracksResponse
+        @Query("country") country: String = "US"
+    ): MusicSearchResponse
 }
