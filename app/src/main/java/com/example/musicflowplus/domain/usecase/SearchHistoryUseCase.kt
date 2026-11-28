@@ -10,13 +10,15 @@ class SearchHistoryUseCase {
     ): List<HistoryEntry> {
         val normalizedQuery = query.trim()
 
-        if (normalizedQuery.isEmpty()) {
-            return entries.toList()
+        return if (normalizedQuery.isEmpty()) {
+            entries.toList()
+        } else {
+            entries.filter { it.matches(normalizedQuery) }
         }
+    }
 
-        return entries.filter { entry ->
-            entry.title.contains(normalizedQuery, ignoreCase = true) ||
-                    entry.artist.contains(normalizedQuery, ignoreCase = true)
-        }
+    private fun HistoryEntry.matches(query: String): Boolean {
+        return title.contains(query, ignoreCase = true) ||
+                artist.contains(query, ignoreCase = true)
     }
 }

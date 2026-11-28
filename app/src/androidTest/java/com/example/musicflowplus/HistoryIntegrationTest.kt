@@ -1,6 +1,7 @@
 package com.example.musicflowplus
 
 import android.content.Context
+import android.os.SystemClock
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.platform.app.InstrumentationRegistry
@@ -53,7 +54,7 @@ class HistoryIntegrationTest {
     @Test
     fun addHistoryEntry_updatesRoomAndViewModel() = runBlocking {
         addHistoryEntry(track("track-1", "First song", "First artist"))
-        idle()
+        awaitHistorySize(1)
 
         assertEquals(1, viewModel.history.value.size)
         assertEquals("First song", viewModel.history.value.single().title)
@@ -63,11 +64,11 @@ class HistoryIntegrationTest {
     @Test
     fun deleteHistoryEntry_updatesRoomAndViewModel() = runBlocking {
         addHistoryEntry(track("track-1", "Song to delete", "Artist"))
-        idle()
+        awaitHistorySize(1)
         val historyId = viewModel.history.value.single().historyId
 
         deleteHistoryEntry(historyId)
-        idle()
+        awaitHistorySize(0)
 
         assertEquals(emptyList<Any>(), viewModel.history.value)
     }
@@ -76,16 +77,27 @@ class HistoryIntegrationTest {
     fun clearHistory_updatesRoomAndViewModel() = runBlocking {
         addHistoryEntry(track("track-1", "First", "Artist"))
         addHistoryEntry(track("track-2", "Second", "Artist"))
-        idle()
+        awaitHistorySize(2)
 
         clearHistory()
-        idle()
+        awaitHistorySize(0)
 
         assertEquals(emptyList<Any>(), viewModel.history.value)
     }
 
     private fun idle() {
         InstrumentationRegistry.getInstrumentation().waitForIdleSync()
+    }
+
+    private fun awaitHistorySize(expectedSize: Int) {
+        repeat(100) {
+            idle()
+            if (viewModel.history.value.size == expectedSize) {
+                return
+            }
+            SystemClock.sleep(50L)
+        }
+        assertEquals(expectedSize, viewModel.history.value.size)
     }
 
     private fun track(id: String, title: String, artist: String) = Track(
